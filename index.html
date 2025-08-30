@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logger</title>
+    <script src = "/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <h1>Logs</h1>
+    <pre id = "root"></pre>
+    <script>
+        const socket = io();
+        socket.on("lastLines", (lastLines) => {
+            document.getElementById("root").textContent = lastLines;
+        });
+
+        socket.on("newLines", (lines) => {
+            const root = document.getElementById("root");
+            const n = lines.length;
+            for(let i = 0; i < n; i++)
+            {
+                root.textContent += lines[i];
+                if(i !== n - 1)
+                root.textContent += '\n';
+            }
+        })
+    </script>
+</body>
+</html>
